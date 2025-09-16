@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Import & Export Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌏 Import & Export Game</h1>
+    <p>Welcome! In this 7-day game, you will play as a trader managing imports and exports for Malaysia.</p>
+    <p>Choose whether to focus on <b>Import</b> (buy from other countries) or <b>Export</b> (sell to other countries).</p>
+    <div class="choice">
+      <button onclick="selectMode('import')">Import</button>
+      <button onclick="selectMode('export')">Export</button>
+    </div>
+    <p><a href="rules.html">📖 View Rules</a></p>
+    <button onclick="startGame()">Start Game</button>
+  </div>
+  <img src="penguin.webp" class="penguin" alt="Penguin Mascot">
+  <script src="penguinScript.js"></script>
+  <script>
+    function selectMode(mode) {
+      localStorage.setItem("mode", mode);
+      alert("You chose " + mode.toUpperCase() + " mode!");
+    }
+    function startGame() {
+      if (!localStorage.getItem("mode")) {
+        alert("Please choose Import or Export first.");
+      } else {
+        window.location.href = "game.html";
+      }
+    }
+  </script>
+</body>
+</html>

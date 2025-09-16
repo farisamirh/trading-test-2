@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Day <span id="day">1</span> of 7</h1>
+    <h2>Balance: RM <span id="balance">1000</span></h2>
+
+    <div id="trade-section">
+      <h3>Step 1: Choose Item</h3>
+      <select id="itemSelect">
+        <option value="">-- Select an item --</option>
+        <option value="cement">Cement</option>
+        <option value="steel">Steel</option>
+        <option value="timber">Timber</option>
+        <option value="machinery">Machinery</option>
+        <option value="coal">Coal</option>
+        <option value="palmOil">Palm Oil</option>
+      </select>
+
+      <div id="countryTableContainer" style="display:none;">
+        <h3>Step 2: Choose Country</h3>
+        <table id="countryTable"></table>
+      </div>
+
+      <div id="quantitySection" style="display:none;">
+        <h3>Step 3: Enter Quantity</h3>
+        <input type="number" id="quantityInput" min="1" placeholder="Enter quantity">
+        <p>Total Value: RM <span id="totalValue">0</span></p>
+        <button onclick="confirmTrade()">Confirm Trade</button>
+      </div>
+    </div>
+
+    <div id="task-section" style="display:none;">
+      <h3>Daily Task</h3>
+      <p id="taskText"></p>
+      <div id="taskOptions"></div>
+    </div>
+
+    <canvas id="balanceChart"></canvas>
+  </div>
+
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <p id="popupText"></p>
+      <button onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <img src="penguin.webp" class="penguin" alt="Penguin Mascot" onclick="showTip()">
+
+  <script src="gameScript.js"></script>
+  <script src="penguinScript.js"></script>
+</body>
+</html>
